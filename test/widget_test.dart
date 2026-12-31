@@ -1,30 +1,22 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:video2subs/main.dart';
+import 'package:video2subs/security/media.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  test('accepts absolute media paths with allowed extensions', () {
+    expect(isAllowedMediaPath('/tmp/clip.mp4'), isTrue);
+    expect(isAllowedMediaPath('/tmp/clip.MP3'), isTrue);
+  });
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  test('rejects relative paths and unsupported files', () {
+    expect(isAllowedMediaPath('clip.mp4'), isFalse);
+    expect(isAllowedMediaPath('/tmp/notes.txt'), isFalse);
+    expect(isAllowedMediaPath('/tmp/clip.mp4\x00.exe'), isFalse);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  test('subtitle names cannot escape the output folder', () {
+    final name = subtitleFileName('/tmp/My Video.mkv', suffix: 'stream2');
+    expect(name.contains('/'), isFalse);
+    expect(name.contains('..'), isFalse);
+    expect(name.endsWith('.srt'), isTrue);
   });
 }
