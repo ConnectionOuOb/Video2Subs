@@ -1,11 +1,11 @@
 {
-    "name": "video2subs",
-    "short_name": "video2subs",
+    "name": "Video2Subs",
+    "short_name": "Video2Subs",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "An app to extract substiles from sound in video",
+    "background_color": "#F0FDFA",
+    "theme_color": "#0D9488",
+    "description": "Extract embedded subtitles from local video or audio files.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
